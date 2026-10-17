@@ -77,7 +77,7 @@
           <div class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 3 8 7 13 4-5 7-8 7-13a7 7 0 0 0-7-7z"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 3-3 3"/></svg></div>
           <div class="stat-num">Byte-identical</div>
           <div class="stat-label">rebuilds</div>
-          <div class="stat-sub">CLI + browser bundle</div>
+          <div class="stat-sub">CLI + browser bundle · two builds, one machine</div>
         </div>
       </div>
     </div>
@@ -125,7 +125,7 @@
           <p>Signs build metadata: repository, workflow, run id and attempt, job, commit, ref, event, actor, runner OS, status, timestamps — plus optional source-tree, artifact, and test-result hashes.</p>
         </div>
       </div>
-      <p class="con-extend">These three ship as examples. The underlying library signs any structured record you give it, so the pattern extends to whatever your software does.</p>
+      <p class="con-extend">These three ship as examples. The underlying library signs the payload bytes you give it, so the same pattern can be applied to other kinds of software action.</p>
       <p class="con-frame">Blackbox does not watch your system. It gives you a way to make its actions checkable by someone else.</p>
     </div>
   </section>
@@ -172,17 +172,17 @@
             </aside>
           </div>
         </div>
-        <p class="term-cap">Playback of a real Blackbox CLI run.</p>
+        <p class="term-cap">Playback of a recorded Blackbox CLI run.</p>
       </div>
 
       <details class="proof-more">
-        <summary><span class="pm-open">Watch it run offline · full recorded output</span><span class="pm-close">Hide the recording</span></summary>
+        <summary><span class="pm-open">Watch the recorded run · full recorded output</span><span class="pm-close">Hide the recording</span></summary>
         <div class="record-grid">
           <figure class="rec-video">
             <video id="demo-video" class="rec-media" poster="assets/demo-poster.jpg" preload="none" muted playsinline loop controls width="1130" height="786" aria-label="Screen recording of the Blackbox CLI signing, verifying, and re-verifying an altered receipt">
               <source src="assets/demo.mp4" type="video/mp4">
             </video>
-            <figcaption>Real recording. Wi-Fi off before the first command. Watch the taskbar.</figcaption>
+            <figcaption>Screen recording of the CLI run.</figcaption>
           </figure>
           <figure class="rec-shot">
             <button type="button" class="shot-trigger" id="shot-trigger" aria-haspopup="dialog" aria-label="Full output — enlarge the recorded terminal screenshot">
@@ -195,7 +195,7 @@
       </details>
 
       <div class="evidence-inline">
-        <p class="evidence-lead">Byte-identical copies of the files from the recorded demo. Recorded demo receipt: SHA-256 812ba0dd…a95b.</p>
+        <p class="evidence-lead">Byte-identical copies of the files from the recorded demo. They belong to that recording only, not to the walkthrough below, whose receipt and bundle you generate yourself. Recorded demo receipt: SHA-256 812ba0dd…a95b.</p>
         <ul class="dl-list">
           <li class="dl-item">
             <div class="dl-main">
@@ -261,14 +261,14 @@
 
   <!-- CODE SECTION — deferred (no verified tested example yet); insertion point preserved -->
 
-  <!-- CLI WALKTHROUGH (moved below the proof) — real README five-minute demo, step by step -->
+  <!-- CLI WALKTHROUGH (moved below the proof) — real README demo, step by step -->
   <section class="block walkthrough" id="walkthrough" aria-labelledby="wt-h">
     <div class="wrap">
       <div class="wt-head">
         <p class="eyebrow">Get started</p>
         <h2 id="wt-h">Run Blackbox end to end.</h2>
-        <p class="section-lead">The real five-minute CLI demo, step by step.</p>
-        <p class="wt-disclosure">Real commands from the project README. Nothing runs in this panel — you run every command yourself.</p>
+        <p class="section-lead">The CLI demo from the project README, step by step.</p>
+        <p class="wt-disclosure">Real commands from the project README. Nothing runs in this panel — you run every command yourself. This walkthrough creates its own example (payload “hello blackbox”, 14 bytes; key demo-issuer:0; bundle version 1; files receipt.cbor and receipt.tampered.cbor). It is separate from the recorded demo and its downloads above (payload DE AD BE EF, 4 bytes; key p06-demo:0; bundle version 0; files envelope.cose and envelope.tampered.cose). The two examples are not interchangeable.</p>
       </div>
 
       <div class="wt-prereqs">
@@ -291,7 +291,7 @@
             <p class="wt-prereq-desc">Node.js runs the JavaScript tools used to build Blackbox.</p>
             <a class="wt-dl" href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">Download Node.js<span class="visually-hidden"> (opens in a new tab)</span></a>
             <div class="wt-cmdrow"><pre class="wt-cmd"><code>node -v</code></pre><button type="button" class="wt-copy">Copy</button></div>
-            <p class="wt-prereq-note">Tested with Node 22.</p>
+            <p class="wt-prereq-note">Tested locally with Node 22; the project’s CI uses Node 20.</p>
           </div>
           <div class="wt-prereq">
             <h4 class="wt-prereq-name">pnpm</h4>
@@ -411,13 +411,13 @@
       <div class="perf-head">
         <p class="eyebrow">Performance</p>
         <h2 id="perf-h">What does it cost?</h2>
-        <p class="section-lead">Measured on one modest laptop, not guessed. The two numbers that matter are different, so they are kept apart.</p>
+        <p class="section-lead">Measured on one machine, not guessed. The two numbers that matter are different, so they are kept apart.</p>
       </div>
       <div class="perf-cols">
         <div class="perf-col">
           <p class="perf-k">Warm, in-process (library call)</p>
           <ul class="perf-list">
-            <li><b>≈2.3 ms</b> sign a 1 KiB receipt (p50)</li>
+            <li><b>≈2.4 ms</b> sign a 1 KiB receipt (p50)</li>
             <li><b>≈9.9 ms</b> verify a 1 KiB receipt (p50)</li>
             <li><b>≈93.7 ms</b> verify at 1 MiB (larger payloads cost more)</li>
           </ul>
@@ -426,11 +426,11 @@
           <p class="perf-k">Startup-inclusive (CLI invocation)</p>
           <ul class="perf-list">
             <li><b>≈341 ms</b> a CLI verify — includes Node startup, module load, and CLI init</li>
-            <li><b>≈11.7 ms</b> a durable file-backed replay accept (synchronous fsync + rename)</li>
+            <li><b>≈11.7 ms</b> a durable file-backed replay accept (in-process library call, not a CLI run; synchronous fsync + rename)</li>
           </ul>
         </div>
       </div>
-      <p class="perf-qual">Measured on an HP ENVY x360 (AMD Ryzen 5 2500U, Node 22.22.2) with pure-JavaScript cryptography — a modest 2018 laptop. These are results from this specific machine and implementation, not a hardware-independent claim. A separate benchmark document records the full methodology, distributions, and raw samples.</p>
+      <p class="perf-qual">Measured on one machine: AMD Ryzen 5 2500U, 8 logical cores, about 11 GB RAM, Windows (build 26200), Node 22.22.2, on AC power, with pure-JavaScript cryptography. Each figure is a p50 over repeated timed runs after warm-up (2,000 for 1 KiB sign and verify, 300 for 1 MiB, 200 for the file-backed accept, 50 for the CLI verify). The measurements were taken on a pre-release commit and have not been re-run on the current release. The raw results are not currently published. These are results from this specific machine and implementation, not a hardware-independent claim.</p>
     </div>
   </section>
 
@@ -529,11 +529,11 @@
       <div class="det-copy">
         <p class="eyebrow">Determinism</p>
         <h2 id="det-h">Same bytes in. Same verdict out. Forever.</h2>
-        <p class="section-lead">The verifier is a pure function. It has no clock, no random numbers, no timers, no network, and no file I/O.</p>
+        <p class="section-lead">The verifier is a pure function. It has no clock, no random numbers, no timers, no network, and no file I/O; file-backed replay tracking is a separate, optional module.</p>
         <ul class="det-points">
           <li>A test enforces <b>16 forbidden patterns</b> to keep it that way.</li>
           <li>The temporal axis never reads the host clock, so a wrong system time can't change a verdict.</li>
-          <li>Your machine and an auditor's machine produce the identical result.</li>
+          <li>The same test suite passes on Ubuntu, Windows and macOS in CI. No cross-machine comparison of verdicts is published.</li>
         </ul>
         <p class="callout callout-limit"><span class="limit-tag">LIMIT</span> Determinism is about the verdict, not the truth of the record. It guarantees a repeatable answer, not that the signed claims describe the world.</p>
       </div>
@@ -564,8 +564,8 @@
     <div class="wrap">
       <div class="interop-head">
         <p class="eyebrow">Cross-implementation</p>
-        <h2 id="interop-h">Three independent implementations agree.</h2>
-        <p class="section-lead">Three COSE implementations written outside Blackbox, in three languages, verify Blackbox single-signer receipts.</p>
+        <h2 id="interop-h">Three independent implementations verify Blackbox's single-signer Ed25519 vectors.</h2>
+        <p class="section-lead">Three COSE implementations written outside Blackbox, in three languages, verify Blackbox single-signer Ed25519 receipts. The disagreement recorded further down concerns a different input, an ECDSA P-256 test mutation, not a Blackbox receipt.</p>
       </div>
       <div class="interop-map">
         <div class="impl-row">
@@ -574,14 +574,14 @@
           <div class="impl"><span class="impl-name">COSE-JAVA</span><span class="impl-lang">Java</span></div>
         </div>
         <div class="impl-converge" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="impl-target">Blackbox single-signer receipt · same verdict</div>
+        <div class="impl-target">Blackbox single-signer Ed25519 vectors · same verdict</div>
       </div>
       <div class="interop-nums">
-        <div class="inum"><b>90</b><span>external-to-Blackbox vectors</span></div>
-        <div class="inum"><b>150</b><span>fixtures</span></div>
-        <div class="inum"><b>380</b><span>vectors per harness</span></div>
+        <div class="inum"><b>90</b><span>externally signed vectors (30 per harness)</span></div>
+        <div class="inum"><b>150</b><span>Blackbox-generated fixtures (50 per harness)</span></div>
+        <div class="inum"><b>380</b><span>vectors per harness, as defined in each harness, including its 30 externally signed vectors (a separate count from the 90 and 150)</span></div>
       </div>
-      <p class="interop-note">Each harness keeps its dependencies isolated: they contribute nothing to the Blackbox lockfile.</p>
+      <p class="interop-note">Each harness keeps its dependencies isolated: they contribute nothing to the Blackbox lockfile. The Go, Python and Java harnesses are not part of the CI run.</p>
       <p class="callout callout-limit"><span class="limit-tag">LIMIT</span> Cross-implementation interoperability covers single-signer envelopes. Multi-signer interoperability is deferred.</p>
     </div>
   </section>
@@ -604,8 +604,8 @@
           <span class="atk-d">Per fuzz block, inside individual connectors.</span>
         </div>
         <div class="atk atk-lg">
-          <b>24,000</b><span class="atk-k">property evaluations</span>
-          <span class="atk-d">Randomized cryptographic invariants.</span>
+          <b>24,000</b><span class="atk-k">property runs (configured)</span>
+          <span class="atk-d">Randomized cryptographic invariants. A configured total, exercised in passing tests; no separate runtime counter.</span>
         </div>
         <div class="atk atk-lg">
           <b>20,000</b><span class="atk-k">parser fuzz cases</span>
@@ -616,8 +616,8 @@
           <span class="atk-d">Across 10 attack classes.</span>
         </div>
         <div class="atk">
-          <b>6,800</b><span class="atk-k">chain attacks</span>
-          <span class="atk-d">Dropped, reordered, spliced, orphaned.</span>
+          <b>6,800</b><span class="atk-k">chain test sequences</span>
+          <span class="atk-d">Of these, 3,000 are dropped, reordered, spliced or orphaned; the rest cover other tampering and valid-chain controls.</span>
         </div>
         <div class="atk">
           <b>5,000</b><span class="atk-k">crash simulations</span>
@@ -683,7 +683,7 @@
       </div>
       <div class="gate-facts">
         <p class="callout callout-key">A valid signature alone never authorizes execution. Policy is always a separate step. There are four denial codes, and every denial is signed.</p>
-        <p class="callout callout-limit"><span class="limit-tag">LIMIT</span> The gate ships as a library, <code>@blackbox/gate</code>, with a policy callback. There is no gate CLI command and no policy file. The signed denial payload contains only the decision and the denial code — verdict detail is not signed. Only Mode 2 binds the denial to the intent receipt.</p>
+        <p class="callout callout-limit"><span class="limit-tag">LIMIT</span> The gate ships as a library, <code>@blackbox/gate</code>, with a policy callback. There is no gate CLI command and no policy file. The signed denial payload contains only the decision and the denial code — verdict detail is not signed. In Mode 2, the gate-signed decision receipt chains to the intent receipt by content hash.</p>
       </div>
     </div>
   </section>
@@ -774,7 +774,7 @@
       </div>
       <div class="parser-extra">
         <p class="pe"><span class="pe-k">Also enforced</span> Unprotected maps must be empty. Envelope arrays are closed by exact arity.</p>
-        <p class="callout callout-limit"><span class="limit-tag">LIMIT</span> Protected headers validate the labels they know and ignore unknown ones. The CDDL specification is stricter than the parser and is hand-maintained.</p>
+        <p class="callout callout-limit"><span class="limit-tag">LIMIT</span> Protected headers validate the labels they know and ignore unknown ones.</p>
       </div>
     </div>
   </section>
@@ -785,14 +785,14 @@
       <div class="rebuild-copy">
         <p class="eyebrow">Reproducibility</p>
         <h2 id="rebuild-h">Don't trust the binary. Rebuild it.</h2>
-        <p class="section-lead">The shipped CLI rebuilds byte-identically from source: same OS, clean clone, compared by SHA-256.</p>
+        <p class="section-lead">Two clean rebuilds of the CLI from source were byte-identical, compared by SHA-256: run one after the other on one Windows machine, at the same build path.</p>
         <ul class="rebuild-controls">
           <li>no sourcemaps</li>
           <li>no timestamps</li>
           <li>no absolute paths</li>
         </ul>
         <p class="rebuild-browser">The browser bundle ships with no Node built-ins and stays under 250 KB.</p>
-        <p class="callout callout-limit"><span class="limit-tag">LIMIT</span> Same-OS rebuild verified manually, not in CI. Cross-OS byte identity is not claimed.</p>
+        <p class="callout callout-limit"><span class="limit-tag">LIMIT</span> Rebuild checked by SHA-256 comparison in a local run on one Windows machine (same build path), not in CI. Cross-OS byte identity is not claimed.</p>
       </div>
       <figure class="rebuild-flow" aria-label="A clean build from source and the shipped CLI each hash to SHA-256 values that are compared and match.">
         <div class="rb-branch">
@@ -810,7 +810,7 @@
           </div>
         </div>
         <div class="rb-eq">A <span class="rb-eqs">==</span> B</div>
-        <figcaption>Same OS, same pinned toolchain. The comparison is by SHA-256.</figcaption>
+        <figcaption>Same machine, same build path, same pinned toolchain. The comparison is by SHA-256.</figcaption>
       </figure>
     </div>
   </section>
@@ -832,11 +832,11 @@
             <li>size</li>
             <li>checksum</li>
           </ul>
-          <p class="prov-foot">The dependency was verified against Maven Central.</p>
+          <p class="prov-foot">Both the failed run and its correction are kept in the repository.</p>
         </article>
         <article class="prov-card">
           <h3>Three libraries disagreed, on the record</h3>
-          <p>Three COSE libraries disagreed on the same input. The expectation was written down in advance, and the execution was separated into two roles:</p>
+          <p>Three COSE libraries disagreed on the same input: an ECDSA P-256 test case (an overlong-S mutation of an RFC 9052 example), not a Blackbox Ed25519 receipt. The expectation was written down in advance, and the execution was separated into two roles:</p>
           <ul class="prov-roles">
             <li><span class="role">runner</span> only captured raw bytes</li>
             <li><span class="role">grader</span> only graded</li>
@@ -847,8 +847,8 @@
             <span class="pv pv-reject">go-cose · rejected</span>
             <span class="pv pv-reject">pycose · rejected</span>
           </div>
-          <p class="prov-interp">RFC 9053 imposes no canonical signature-length requirement, so this is a standards-permitted interoperability difference.</p>
-          <p class="prov-notvuln">Not a vulnerability. Not a CVE. No library is wrong.</p>
+          <p class="prov-interp">This record documents the observed difference between the libraries. It does not decide which library is correct under the standard.</p>
+          <p class="prov-notvuln">No vulnerability or CVE is claimed here.</p>
         </article>
       </div>
       <p class="prov-close">The failures are part of the evidence. Removing them would make the project look cleaner and the record less useful.</p>
@@ -941,7 +941,7 @@
       <div class="internal-grid">
         <div class="int-card">
           <span class="int-badge">Built · Internal · Not exported</span>
-          <h3>Replayable verification session state machine</h3>
+          <h3>Verification session orchestration</h3>
         </div>
         <div class="int-card">
           <span class="int-badge">Built · Internal · Not exported</span>
@@ -1001,13 +1001,13 @@
         </div>
         <div class="adj-card">
           <h3>Transparency registration</h3>
-          <p class="adj-names">IETF SCITT · RFC 9943</p>
+          <p class="adj-names">IETF SCITT</p>
           <p>This registers signed statements with a transparency service.</p>
         </div>
         <div class="adj-card">
           <h3>Agent action receipts</h3>
-          <p class="adj-names">Draft work</p>
-          <p>There is active draft work on AI-agent action receipts.</p>
+          <p class="adj-names">Adjacent area</p>
+          <p>Blackbox makes no claim of alignment with work in this area.</p>
         </div>
       </div>
       <p class="adj-distinction">Blackbox is the receipt, not the witness.</p>
