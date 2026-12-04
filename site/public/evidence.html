@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Black Box Protocol · Claims and evidence</title>
+<meta name="description" content="Every claim on the Black Box Protocol site, with the file in the v1.0 release that holds the evidence and the limit that goes with it.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Black Box <span>Protocol</span></a>
+    <nav class="nav-links" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="https://github.com/blackbox-protocol/blackbox-protocol">GitHub</a>
+    </nav>
+    <details class="menu">
+      <summary><span class="bars" aria-hidden="true"></span>Menu</summary>
+      <nav class="menu-panel" aria-label="Pages">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/blackbox-protocol/blackbox-protocol">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section page-top" aria-labelledby="ev-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Claims and evidence</p>
+        <h2 id="ev-h">Every claim, its file, its limit.</h2>
+        <p class="lead">Each claim on this site is listed with the file in the v1.0 release that holds it and the limit that goes with it. Paths are relative to the root of the release.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="t stacked">
+          <thead><tr><th>Claim</th><th>Evidence in the release</th><th>Limit</th></tr></thead>
+          <tbody>
+            <tr><td>24 runs, 376 planned, 277 graded, 262 matching, 79 NOT_SUPPORTED, 20 ERROR (lead view, excluding one confounded run)</td><td class="n" data-label="Evidence"><code>items/launch/results/RESULTS-REGISTER-2.md</code></td><td class="n" data-label="Limit">Expectation-match counts, not security ratings or conformity assessments. NOT_SUPPORTED and ERROR receive no grade. With the confounded run kept: 25 runs, 389, 281, 266, 87, 21.</td></tr>
+            <tr><td>Every published receipt can be checked with the public verifier</td><td class="n" data-label="Evidence"><code>packages/verify</code>; README, “Check a receipt”; <code>docs/RECHECK.md</code></td><td class="n" data-label="Limit">Receipt verification is not re-execution, and INCOMPLETE is never PASS. One link of the EU receipt chain is withheld, so complete chain continuity cannot currently be established publicly.</td></tr>
+            <tr><td>30 cases of 4 SD-JWT runs can be re-executed with the public kit</td><td class="n" data-label="Evidence"><code>packages/repro/REPRODUCTION.md</code></td><td class="n" data-label="Limit">Of the 277 graded executions in the 24-run totals, 11 can currently be re-executed. The other runs need corpora or adapters that are not in this release.</td></tr>
+            <tr><td>Pinned specifications and evaluated libraries, including the European digital identity profiles</td><td class="n" data-label="Evidence">README, “Pinned specification revisions” and “Evaluated libraries”; <code>packages/referee/corpus/VERSIONS.md</code></td><td class="n" data-label="Limit">ARF traceability is DRAFT; no direct HLR coverage or conformity assessment is claimed. ISO/IEC 18013-7 is outside the evaluated scope.</td></tr>
+            <tr><td>Capability mappings to twelve frameworks: EU AI Act Article 12, DORA, ENISA/EUCC, C2PA, NIST SP 800-92 and 800-131A, SOC 2, HIPAA Security Rule, PCI DSS v4.0.1 Requirement 10, NYDFS Part 500, FFIEC, SOX 404</td><td class="n" data-label="Evidence"><code>docs/compliance/</code> (one file per framework, each with its pinned official source)</td><td class="n" data-label="Limit">Capability-to-control mappings only: not an assessment, an attestation, legal advice or a statement that any control is met. Black Box does not by itself make a high-risk AI system meet Article 12.</td></tr>
+            <tr><td>The final release candidate was qualified in a hosted CI run on Linux, macOS and Windows: commit 9039b5db, hosted run 47107029633, every public step passed on all three, 0 findings; export manifest 8f2be984a9f254042245d6b120355a785ef9b886bb3775953154d771ccd523b8 byte-identical on all three</td><td class="n" data-label="Evidence">README, “Release identity”; the qualification evidence named in the publication manifest</td><td class="n" data-label="Limit">Qualification judges registered expectations; it is not an external audit.</td></tr>
+            <tr><td>A publication manifest names the release commit, the export manifest and every result receipt, and is signed with the Owner's publication key. Fingerprint: d5b073dc259d4fedd2cea71aed73e90c70990a1e5f871ad7376c464b21110bf7</td><td class="n" data-label="Evidence">The v1.0.0 release assets (publication-manifest.json, .sig, publication-key.pub.hex); README, “Check the publication signature”; <code>packages/verify/src/verify-publication.ts</code></td><td class="n" data-label="Limit">The key is software-held, generated by the build agent under Owner authorization, not a hardware or offline ceremony; v1.1 moves to an Owner-held offline key. Compare the fingerprint with this page, a channel separate from the release.</td></tr>
+            <tr><td>Public reproduction</td><td class="n" data-label="Evidence">README, “Results summary”; <code>packages/repro/REPRODUCTION.md</code></td><td class="n" data-label="Limit">The public reproduction kit re-executes 30 cases across four SD-JWT runs and reproduces their recorded native outcomes. Of these, 11 contribute to the graded results, 12 are classified as NOT_SUPPORTED, and seven as ERROR. Reproduction does not independently repeat the grading process.</td></tr>
+            <tr><td>The EU receipt chain</td><td class="n" data-label="Evidence">README, “Check a receipt”; <code>packages/verify/src/recheck.ts</code> with <code>--chain</code></td><td class="n" data-label="Limit"><code>WITHHELD_LINK</code>: One receipt in the published execution sequence is withheld pending maintainer disclosure. Available chain links can be checked, but complete chain continuity cannot currently be established publicly. The withheld link establishes neither successful validation nor evidence tampering.</td></tr>
+            <tr><td>Replay (10,000+ sequences, 10 classes) and chain (6,800 sequences) adversarial suites</td><td class="n" data-label="Evidence"><code>packages/core/tests/replay-adversarial.test.ts</code>; <code>packages/core/tests/chain-adversarial.test.ts</code></td><td class="n" data-label="Limit">Test evidence, reproducible from source; not an external audit.</td></tr>
+            <tr><td>The MCP server ships with four read-only tools</td><td class="n" data-label="Evidence"><code>packages/mcp-server</code></td><td class="n" data-label="Limit">It holds no key. <code>check_chain</code> takes no trusted-head input in v1.0. The <code>evaluate_gate</code> tool is not in this release.</td></tr>
+            <tr><td>Seven verification axes; replay and chain report <code>not_evaluated</code> without context</td><td class="n" data-label="Evidence"><code>packages/core</code>; <code>API-STABILITY.md</code></td><td class="n" data-label="Limit">A valid receipt establishes the integrity of the claims encoded in it, not that the producing system told the truth about the outside world.</td></tr>
+            <tr><td>Interop harnesses: go-cose 1.3.0, pycose 1.1.0 and cose-java 1.1.0 on the minimal EdDSA COSE_Sign1 surface; 380 in-harness vectors each (1,140) plus 90 cross-verifications</td><td class="n" data-label="Evidence"><code>THREAT-MODEL.md</code>, “External COSE interop posture”</td><td class="n" data-label="Limit">The harnesses are not distributed in v1.0 and are not part of CI. Full receipts carry string header labels; pycose 1.1.0 needs <code>allow_unknown_attributes=True</code> (README, “Receipt signing”).</td></tr>
+            <tr><td>Signing algorithms Ed25519, ES256 and ESP256</td><td class="n" data-label="Evidence"><code>packages/core/tests</code>; <code>CHANGELOG.md</code></td><td class="n" data-label="Limit">No hardware signer has been tried, and the P-256 checker makes no timing claim.</td></tr>
+            <tr><td>The Gate, agent connectors, <code>evaluate_gate</code>, the transparency log, post-quantum signatures, the trust runtime and the evidence and interop harnesses are built but not in v1.0</td><td class="n" data-label="Evidence"><code>API-STABILITY.md</code>, <code>THREAT-MODEL.md</code> (each marked “not distributed in v1.0”)</td><td class="n" data-label="Limit">Not downloadable and not covered by any v1.0 statement. Planned for a later release.</td></tr>
+            <tr><td>Licence</td><td class="n" data-label="Evidence"><code>LICENSE</code>, <code>NOTICE</code>, <code>docs/licensing/COMPONENT-LICENSE-MATRIX.csv</code></td><td class="n" data-label="Limit">Apache-2.0, except where separately identified licence terms apply. Undistributed components are not licensed by this release.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <section class="corrections" id="corrections" aria-labelledby="corr-h">
+        <h3 id="corr-h">Research corrections, 3 December 2026 (applies to Black Box Protocol v1.0)</h3>
+        <ul class="list">
+          <li><b>LF9-F2, heading corrected.</b> The heading “an algorithm allow-list is not applied consistently” overstated the finding’s own body. RFC 7518 defines ES384 with P-384 and SHA-384, so rejecting ES384 with a P-256 key while accepting ES384 with a P-384 key does not establish inconsistent enforcement. XK-05 and XK-06 remain disagreements with Black Box Protocol’s registered profile CF17-X5C-P1; the outcomes do not establish a specification violation.</li>
+          <li><b>LF9-F3, documentation reference.</b> The observed default issuer-trust behaviour is documented in the EUDI Verifier endpoint v0.9.2 README, “Configuring trust”. It concerns the evaluated configuration and is not a vulnerability finding.</li>
+          <li><b>LF12 KB4-19, attribution.</b> The acceptance differs from Black Box Protocol’s registered header-only issuer-key profile. The test adapter supplied issuer metadata. No implementation defect has been established.</li>
+        </ul>
+        <p class="small muted">These corrections concern the interpretation of recorded outcomes. The signed receipts, execution outcomes and graded counts are unchanged. Maintainers of the evaluated implementations were notified after publication, on 3 December 2026.</p>
+      </section>
+      <p class="statement">These research receipts use TEST signing keys. They demonstrate receipt-format verification and evidence integrity checks, but do not establish authenticated publisher identity. Publicly derived demonstration keys provide no exclusive signing authority. No formal verification.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Black Box Protocol v1.0 · Apache-2.0</span>
+    <a href="index.html">Home</a>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>

@@ -1,66 +1,66 @@
 # blackboxprotocol.dev — launch site
 
-Static launch site for Blackbox Protocol. Plain HTML/CSS with a tiny vanilla-JS
-hook for a later in-browser playground. No framework, no bundler, no runtime
-dependencies, no trackers, no external fonts, no CDNs. The only outbound links are
-GitHub and `mailto:`.
-
-This is the dedicated **website** repository (`blackbox-protocol/website`). It is
-separate from the release repository (`blackbox-protocol/blackbox`); website work
-is never committed to the release repo.
+Static launch site for Blackbox Protocol. Plain HTML/CSS with ~15 lines of vanilla
+JS. No framework, no bundler, no dependencies, no trackers, no external fonts, no
+CDNs. The only outbound links are GitHub and `mailto:`.
 
 ## Layout
 
 ```
 site/
-  _incoming/        Design sources / references (NOT shipped, gitignored):
-                      master reference mockup, real recorder + planet source art,
-                      original demo media (mp4/gif/poster), reference.html
+  _incoming/        Reference inputs (NOT deployed, gitignored):
+                      reference.html  — approved look / layout / copy
+                      hero.jpg demo.mp4 poster.jpg blackbox-demo.gif
   public/           Deploy root:
                       index.html      — the page
                       styles.css      — all styles (external → strict CSP)
-                      main.js         — no-op #playground hook for the later playground
-                      assets/         — favicon.svg, hero-blackbox.webp, planet-lower.webp
+                      main.js         — on-screen autoplay, respects reduced motion
+                      assets/         — hero.jpg demo.mp4 poster.jpg
+                                        blackbox-demo.gif favicon.svg
   scripts/          Guard scripts (Node built-ins only):
-                      check-content.mjs   — fails on any banned/unsupported claim or stale number
+                      check-content.mjs   — fails on any banned phrase / number
                       check-external.mjs  — fails on any non-GitHub/mailto request
                       list-sentences.mjs  — prints every sentence for fact-checking
-  netlify.toml      Deploy config (publish = public; base directory = site)
+  netlify.toml      Deploy config (CONFIG ONLY — not deployed)
 ```
 
-Production images are WebP derivatives optimized from the source art in
-`_incoming/` (hero ~114 KB, planet ~33 KB). Source art is preserved untracked in
-`_incoming/` and never overwritten.
-
-## Demo
-
-The verification centerpiece shows **captured, verbatim `blackbox verify` output**
-from the shipped CLI (a real sign → verify → one-byte tamper → verify run), clearly
-labelled as captured output. It is not a live verifier. A later phase replaces the
-`#playground` region with the real in-browser Blackbox verifier built from the
-public v0.1.0 release; until then nothing is simulated.
+The four media files in `public/assets/` are byte-for-byte copies of the originals
+in `_incoming/` (verified by SHA-256). The recording is never re-encoded.
 
 ## Build & preview
 
 No build step. Serve `site/public` with any static server:
 
 ```
-npx serve site/public
+npx serve site/public        # or: python -m http.server -d site/public 8080
 ```
 
 ## Checks
 
 ```
-node site/scripts/check-content.mjs    # banned/unsupported claims + stale numbers (exit 1 on hit)
+node site/scripts/check-content.mjs    # banned phrases / numbers (exit 1 on hit)
 node site/scripts/check-external.mjs   # external-request allowlist (exit 1 on hit)
 node site/scripts/list-sentences.mjs   # human fact-check aid (prints, never fails)
 ```
 
-`check-content` and `check-external` run in CI (`.github/workflows/site-content.yml`,
-Node 22, read-only permissions) on any change under `site/`.
+`check-content` and `check-external` run in CI on any change under `site/`
+(`.github/workflows/site-content.yml`). `check-content` permits the single exact
+denial string `No formal verification.` and nothing else containing that phrase.
 
-## Deploy (Netlify)
+## Deploy (Netlify) — not done yet
 
 `netlify.toml` sets `publish = "public"` and strict security headers (CSP locked to
-`'self'`/`'none'`). The Netlify site's **base directory** must be set to `site` so
-`publish = "public"` resolves to `site/public`.
+`'self'`/`'none'`). Because the file lives at `site/netlify.toml`, the Netlify
+site's **base directory** must be set to `site`. No deploy has been run and DNS is
+untouched — awaiting sign-off.
+
+## Live in-browser verifier — future phase, not built
+
+The demo section is structured to later host a real in-browser verifier built from
+this repo's `@blackbox/core` browser bundle (`packages/core` → `dist/browser/
+blackbox-core.js`). When built, every on-page output must come from that real
+bundle running in the browser — no fake terminal, no canned or simulated results.
+If the bundle fails to load, show an error, never fallback output. See the Phase 2
+feasibility notes in the project history for what runs today and what a `@blackbox/
+gate` browser bundle would additionally require (including its own reproducibility
++ CI hash check before any "byte-identical rebuild" claim covers it).
