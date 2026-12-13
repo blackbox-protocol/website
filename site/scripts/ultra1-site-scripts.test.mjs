@@ -82,6 +82,17 @@ for (const [text, expectFail] of [["1,143", true], ["1143", true], ["1,752", tru
   });
 }
 
+test("check-content: retired v1.0.0 identity values are blocked (run id and commit anywhere; file count and manifest prefix outside the previous-release block)", () => {
+  // hosted-run id anywhere fails
+  assert.equal(run(makeSite({ "index.html": page("<p>hosted run 47107029633</p>") }), "check-content.mjs").code, 1);
+  // candidate commit anywhere fails
+  assert.equal(run(makeSite({ "index.html": page("<p>commit 9039b5db</p>") }), "check-content.mjs").code, 1);
+  // file count and manifest prefix OUTSIDE the previous-release block fail
+  assert.equal(run(makeSite({ "index.html": page("<p>pins 1,118 files (8f2be984)</p>") }), "check-content.mjs").code, 1);
+  // the same values INSIDE a previous-release line pass
+  assert.equal(run(makeSite({ "index.html": page('<p class="prev-release">v1.0.0 pinned 1,118 files (8f2be984…)</p>') }), "check-content.mjs").code, 0);
+});
+
 test("check-content: the phrase about formal checking is allowed only as the exact denial sentence", () => {
   const f = j("formal ", "verification");
   assert.equal(run(makeSite({ "index.html": page(`<p>No ${f}.</p>`) }), "check-content.mjs").code, 0);

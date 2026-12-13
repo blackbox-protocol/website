@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Binds the site's result figures to the frozen release facts (items/launch/WEBSITE-FACTS-AT-FREEZE.md at freeze 6).
 // Fails (exit 1) if a required figure row is missing from index.html, or if a superseded figure set (freeze 5, before the
-// walt.id row was removed) appears on any page, or if the publication signature is described as done while it is pending.
+// withheld-vendor row was removed) appears on any page, or if the publication signature is described as done while it is pending.
 // Node built-ins only. Run: node site/scripts/check-facts.mjs [folder]   (default folder: site/public)
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";

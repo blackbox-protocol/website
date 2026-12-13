@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Black Box Protocol v1.0 · The record survives.</title>
-<meta name="description" content="Signed, tamper-evident receipts that anyone can check offline. Black Box Protocol v1.0 applies them to European digital identity: 24 counted runs against real credential libraries, every outcome in a signed receipt.">
+<title>Black Box Protocol v1.0.1 · The record survives.</title>
+<meta name="description" content="Signed, tamper-evident receipts that anyone can check offline. Black Box Protocol v1.0.1 applies them to European digital identity: 24 counted runs against real credential libraries, every outcome in a signed receipt.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="styles.css">
@@ -33,7 +33,7 @@
         <a href="#tested">We tried to break it</a>
         <a href="#discipline">Release discipline</a>
         <a href="#how">How it works</a>
-        <a href="#release">In v1.0 and coming next</a>
+        <a href="#release">In v1.0.1 and coming next</a>
         <a href="#frameworks">Framework mappings</a>
         <a href="evidence.html">Claims and evidence</a>
         <a href="https://github.com/blackbox-protocol/blackbox-protocol">GitHub</a>
@@ -52,7 +52,7 @@
   </div>
   <div class="wrap">
     <div class="hero-copy">
-      <p class="eyebrow">Black Box Protocol v1.0 · The record survives.</p>
+      <p class="eyebrow">Black Box Protocol v1.0.1 · The record survives.</p>
       <h1 id="h">Same rules. Different outcomes.</h1>
       <p class="tagline">A test referee for European digital-identity software, independent of the implementations it tests.</p>
       <p class="lead">We run frozen, pre-registered test cases against real wallet, verifier and credential libraries, and seal each published run's outcomes in a signed receipt that anyone can recheck offline.</p>
@@ -83,7 +83,7 @@
     <div class="head">
       <p class="eyebrow">European digital identity</p>
       <h2 id="eu-h">Every wallet, issuer and verifier has to agree. We check whether they do.</h2>
-      <p class="lead">Under the European Digital Identity Framework, member states are rolling out EU Digital Identity Wallets. Wallets, issuers and relying parties from many vendors must handle the same credential formats, presentation protocols, status lists and trust profiles the same way. Black Box v1.0 tests how real implementations behave on that stack, and leaves a signed record of every outcome.</p>
+      <p class="lead">Under the European Digital Identity Framework, member states are rolling out EU Digital Identity Wallets. Wallets, issuers and relying parties from many vendors must handle the same credential formats, presentation protocols, status lists and trust profiles the same way. Black Box v1.0.1 tests how real implementations behave on that stack, and leaves a signed record of every outcome.</p>
     </div>
     <ol class="pillars method" aria-label="The method">
       <li><span class="pn">01</span><b>Register first</b><p>Every test case, its expected outcome and the applicable specification clause are registered and frozen before execution. Each corpus has two published commitments: the input-root and the freeze-root.</p></li>
@@ -195,6 +195,7 @@
         <p class="small muted">Certain original corpus artifacts are withheld because they contain local environment identifiers. Their original cryptographic commitments are preserved; public reproduction of the affected cases is currently limited.</p>
         <p class="small muted">Unsuccessful executions are retained for methodological transparency and excluded from graded-result totals.</p>
         <p class="small muted">Maintainers and researchers may challenge a registered expectation or recorded observation at <a href="mailto:hello@blackboxprotocol.dev">hello@blackboxprotocol.dev</a>; corrections are recorded as versioned amendments.</p>
+        <p class="small muted">LF12 Procivis ONE Core: the one non-matching graded case (KB4-19) is a disagreement with Black Box Protocol's registered header-only issuer-key profile, not a defect claim. The test adapter supplied issuer metadata, so a library-versus-adapter attribution is not yet established.</p>
       </div>
     </details>
   </div>
@@ -237,10 +238,19 @@ node packages/cli/dist/cli.js verify demo/receipt.tampered.cbor --bundle demo/bu
       </li>
       <li>
         <h3>Check the publisher's signature</h3>
-        <p>Download the three assets of the <a href="https://github.com/blackbox-protocol/blackbox-protocol/releases/tag/v1.0.0">v1.0.0 release</a>, then, from <code>packages/verify</code>, check them against this fingerprint and against a second clean clone.</p>
+        <p>Download the three assets of the <a href="https://github.com/blackbox-protocol/blackbox-protocol/releases/tag/v1.0.1">v1.0.1 release</a>, then, from <code>packages/verify</code>, check them against this fingerprint and against a second clean clone.</p>
         <div class="cmd-row"><pre><code>node ../../node_modules/tsx/dist/cli.mjs src/verify-publication.ts publication-manifest.json publication-manifest.sig publication-key.pub.hex --fingerprint d5b073dc259d4fedd2cea71aed73e90c70990a1e5f871ad7376c464b21110bf7 --export &lt;second clean clone&gt;</code></pre><button type="button" class="copy">Copy</button></div>
       </li>
     </ol>
+    <div class="selftest">
+      <h3>Run the SD-JWT self-test</h3>
+      <p>The release ships a self-test runner for SD-JWT: it runs your SD-JWT verifier through an adapter that implements the published contract, and grades the outcomes against a frozen corpus. It covers only the three corpora that carry a published grading map — BBP-SDJWT-CORPUS-v2.1, BBP-SDJWT-CORPUS-v2.3 and BBP-SDJWT-KB-CORPUS-v1; any other corpus is refused with <code>NO_GRADING_MAP</code> before anything runs. Install the kit first with <code>npm run kit:install</code>. Every report it writes is labelled SELF-RUN: it is produced by the party that ran it, and is not a Black Box Protocol result.</p>
+      <ul class="selftest-counts">
+        <li><b>31 cases</b> across the three named corpora.</li>
+        <li><b>30 parity executions</b> of the reference adapters: 11 graded, 12 NOT_SUPPORTED, 7 ERROR.</li>
+        <li><b>11 of 277</b> graded executions in the 24-run totals are re-executable with the public kit.</li>
+      </ul>
+    </div>
     <div class="keybox" id="publication-key">
       <p class="k">Publication-key fingerprint (SHA-256 of the raw Ed25519 key)</p>
       <code>d5b073dc259d4fedd2cea71aed73e90c70990a1e5f871ad7376c464b21110bf7</code>
@@ -258,22 +268,23 @@ node packages/cli/dist/cli.js verify demo/receipt.tampered.cbor --bundle demo/bu
       <p class="lead">Randomized attacks, fuzzers, pinned standard vectors and differential cases. Every count is set in the test source, not estimated.</p>
     </div>
     <div class="board">
-      <div class="atk big"><b>150,000</b><span class="k">connector fuzz runs</span><span class="d">50,000 per connector: AI agent, HTTP request, CI build.</span><span class="s out">Built · not in v1.0</span></div>
-      <div class="atk"><b>20,000</b><span class="k">parser fuzz cases</span><span class="d">5,000 on each of four parser surfaces.</span><span class="s out">Built · not in v1.0</span></div>
-      <div class="atk"><b>10,000+</b><span class="k">replay attacks</span><span class="d">Randomized sequences, 10 attack classes.</span><span class="s in">In v1.0</span></div>
-      <div class="atk"><b>6,800</b><span class="k">chain sequences</span><span class="d">3,000 dropped, reordered, spliced or orphaned.</span><span class="s in">In v1.0</span></div>
-      <div class="atk"><b>1,140</b><span class="k">interop vectors</span><span class="d">Minimal EdDSA COSE_Sign1 surface against Go, Python and Java COSE libraries, plus 90 cross-verifications.</span><span class="s out">Built · not in v1.0</span></div>
+      <div class="atk big"><b>150,000</b><span class="k">connector fuzz runs</span><span class="d">50,000 per connector: AI agent, HTTP request, CI build.</span><span class="s out">Built · not in v1.0.1</span></div>
+      <div class="atk"><b>20,000</b><span class="k">parser fuzz cases</span><span class="d">5,000 on each of four parser surfaces.</span><span class="s out">Built · not in v1.0.1</span></div>
+      <div class="atk"><b>10,000+</b><span class="k">replay attacks</span><span class="d">Randomized sequences, 10 attack classes.</span><span class="s in">In v1.0.1</span></div>
+      <div class="atk"><b>6,800</b><span class="k">chain sequences</span><span class="d">3,000 dropped, reordered, spliced or orphaned.</span><span class="s in">In v1.0.1</span></div>
+      <div class="atk"><b>1,140</b><span class="k">interop vectors</span><span class="d">Minimal EdDSA COSE_Sign1 surface against Go, Python and Java COSE libraries, plus 90 cross-verifications.</span><span class="s out">Built · not in v1.0.1</span></div>
       <div class="atk"><b>P-256</b><span class="k">Wycheproof corpus</span><span class="d">262 vectors for the ECDSA path behind ES256 and ESP256.</span></div>
-      <div class="atk"><b>150</b><span class="k">Wycheproof Ed25519</span><span class="d">Pinned upstream commit, unmodified.</span><span class="s out">Built · not in v1.0</span></div>
-      <div class="atk"><b>81</b><span class="k">standard and differential</span><span class="d">31 RFC 8032, RFC 8949 and FIPS 180-4 vectors; 50 differential cases.</span><span class="s out">Built · not in v1.0</span></div>
+      <div class="atk"><b>150</b><span class="k">Wycheproof Ed25519</span><span class="d">Pinned upstream commit, unmodified.</span><span class="s out">Built · not in v1.0.1</span></div>
+      <div class="atk"><b>81</b><span class="k">standard and differential</span><span class="d">31 RFC 8032, RFC 8949 and FIPS 180-4 vectors; 50 differential cases.</span><span class="s out">Built · not in v1.0.1</span></div>
     </div>
     <div class="qual">
       <div>
         <h3>Release qualification</h3>
-        <p>The final release candidate was qualified in a hosted CI run on Linux, macOS and Windows: it passed every public step on all three, judged against expectations registered in advance (release candidate commit 9039b5db, hosted run 47107029633). The export manifest, which pins all 1,118 files of the release by SHA-256 (8f2be984…), was byte-identical on all three runners and equal to the committed one.</p>
+        <p>The release candidate was qualified in a single hosted CI run across Linux, macOS and Windows: it passed every public step on all three, judged against expectations registered in advance (release-candidate commit 5b213834, held in the private qualification repository; hosted run 48970000795). The export manifest, which pins all 1,135 files of the public release by SHA-256 (59a1f944…), was byte-identical on all three platforms and equal to the committed one. The public release tree is commit 7a49d90, checked by that export-manifest hash.</p>
       </div>
       <div class="os"><span>Linux</span><span>macOS</span><span>Windows</span></div>
     </div>
+    <p class="prev-release"><b>Previous release:</b> v1.0.0 (3 December 2026): still published and verifiable; replaced as the current release by v1.0.1. <a href="https://github.com/blackbox-protocol/blackbox-protocol/releases/tag/v1.0.0">v1.0.0 release</a>. v1.0.0 was qualified by three hosted CI runs, one per platform; its export manifest pinned 1,118 files (8f2be984…).</p>
     <p class="callout"><span class="limit">LIMIT</span>Test evidence, reproducible from source. Not an external audit.</p>
   </div>
 </section>
@@ -287,13 +298,13 @@ node packages/cli/dist/cli.js verify demo/receipt.tampered.cbor --bundle demo/bu
       <p class="lead">Before anything is published, every number, sentence and command on the release is checked by machine against its source. These checks run on the release records; the tooling itself is kept in the project repository.</p>
     </div>
     <div class="board">
-      <div class="atk"><b>3 / 3</b><span class="k">systems passed</span><span class="d">The final release candidate passed its hosted CI qualification on Linux, macOS and Windows with 0 findings.</span></div>
+      <div class="atk"><b>1 run</b><span class="k">3 platforms</span><span class="d">The release candidate passed one hosted CI qualification run across a three-platform matrix (Linux, macOS, Windows) with 0 findings.</span></div>
       <div class="atk"><b>34 / 34</b><span class="k">receipts schema-checked</span><span class="d">Every published receipt accepted by the pinned CDDL validator; 33/33 schema tests.</span></div>
       <div class="atk"><b>25 / 25</b><span class="k">corpora re-derived</span><span class="d">A checker using no project code matched every corpus root; a one-byte change was caught.</span></div>
       <div class="atk"><b>41</b><span class="k">numbers registered</span><span class="d">Every public number tied to its source in a registry; a locked-numbers check found 0 mismatches.</span></div>
       <div class="atk"><b>0</b><span class="k">dangling links</span><span class="d">Across the export, alongside a claim linter with 0 failures.</span></div>
       <div class="atk"><b>132</b><span class="k">SBOM components</span><span class="d">A software bill of materials generated for the exact export.</span></div>
-      <div class="atk"><b>1,118</b><span class="k">files pinned</span><span class="d">The export manifest pins every released file by SHA-256; it matched byte for byte on all three systems.</span></div>
+      <div class="atk"><b>1,135</b><span class="k">files pinned</span><span class="d">The export manifest pins every released file by SHA-256; it matched byte for byte on all three platforms.</span></div>
       <div class="atk"><b>2</b><span class="k">blockers found, fixed</span><span class="d">An adversarial audit of our own claims before signing found two launch blockers; both were fixed before qualification.</span></div>
     </div>
     <p class="callout"><span class="limit">LIMIT</span>Release checks are not an external audit. The project's Chair and second reviewer are AI models; their rulings are recorded with the evidence they cite and are not certifications.</p>
@@ -363,16 +374,16 @@ node packages/cli/dist/cli.js verify demo/receipt.tampered.cbor --bundle demo/bu
   </div>
 </section>
 
-<!-- RELEASE: IN v1.0 vs BUILT -->
+<!-- RELEASE: IN v1.0.1 vs BUILT -->
 <section class="section" id="release" aria-labelledby="release-h">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Release status</p>
-      <h2 id="release-h">What ships in v1.0, and what is built but held back.</h2>
+      <h2 id="release-h">What ships in v1.0.1, and what is built but held back.</h2>
     </div>
     <div class="status-cols">
       <div>
-        <h3 class="col-h"><span class="tag live">In v1.0</span></h3>
+        <h3 class="col-h"><span class="tag live">In v1.0.1</span></h3>
         <ul class="inv">
           <li><b>Core library</b><span>Signs and checks receipts; Ed25519, ES256, ESP256, multi-signer; ML-DSA receipt verification as a preview, with a verifier the caller supplies.</span></li>
           <li><b>Verifier</b><span>Rechecks every published receipt, and checks the publisher-signed publication manifest against the key fingerprint published on this page.</span></li>
@@ -383,9 +394,9 @@ node packages/cli/dist/cli.js verify demo/receipt.tampered.cbor --bundle demo/bu
         </ul>
       </div>
       <div>
-        <h3 class="col-h"><span class="tag soon">Built · not in v1.0 · planned for a later release</span></h3>
+        <h3 class="col-h"><span class="tag soon">Built · not in v1.0.1 · planned for a later release</span></h3>
         <ul class="inv">
-          <li><b>The Gate</b><span>Blocks an action fail-closed and signs the denial, so a refusal leaves a receipt too. Held: authoritative Gate functionality and its durability guarantees are outside v1.0 scope.</span></li>
+          <li><b>The Gate</b><span>Blocks an action fail-closed and signs the denial, so a refusal leaves a receipt too. Held: authoritative Gate functionality and its durability guarantees are outside v1.0.1 scope.</span></li>
           <li><b>AI agent connectors</b><span>Sign agent, HTTP and CI actions; 150,000 fuzz runs.</span></li>
           <li><b><code>evaluate_gate</code> over MCP</b><span>Lets an agent ask the Gate before it acts.</span></li>
           <li><b>Python agent ledger</b><span>Records LangChain, CrewAI and AutoGen tool calls.</span></li>
@@ -396,7 +407,7 @@ node packages/cli/dist/cli.js verify demo/receipt.tampered.cbor --bundle demo/bu
         </ul>
       </div>
     </div>
-    <p class="callout"><b>None of the EU results figures (runs, planned, graded, matching, NOT_SUPPORTED, ERROR) include a held component.</b> The test counts tagged "not in v1.0" describe held code. The held items are in the project codebase with their own tests, are not distributed in v1.0, and are not covered by any v1.0 statement. Planned for v1.1: a trusted previous-chain-head input for <code>check_chain</code>. The referee engine, adapter fleet and corpus generators behind the results are commercial and not included. No dates are promised.</p>
+    <p class="callout"><b>None of the EU results figures (runs, planned, graded, matching, NOT_SUPPORTED, ERROR) include a held component.</b> The test counts tagged "not in v1.0.1" describe held code. The held items are in the project codebase with their own tests, are not distributed in v1.0.1, and are not covered by any v1.0.1 statement. Planned for v1.1: a trusted previous-chain-head input for <code>check_chain</code>. The referee engine, adapter fleet and corpus generators behind the results are commercial and not included. No dates are promised.</p>
   </div>
 </section>
 
@@ -406,7 +417,7 @@ node packages/cli/dist/cli.js verify demo/receipt.tampered.cbor --bundle demo/bu
     <div class="head">
       <p class="eyebrow">Framework mappings</p>
       <h2 id="fw-h">Where signed receipts fit in the frameworks you answer to.</h2>
-      <p class="lead">Twelve framework documents ship in the release: 64 capability-to-control rows, each pinned to the framework's official published source and dated. Four rows were removed openly, under a heading that says so, because they relied on authorized-key enforcement or trusted time that v1.0 does not provide. European frameworks first.</p>
+      <p class="lead">Twelve framework documents ship in the release: 64 capability-to-control rows, each pinned to the framework's official published source and dated. Four rows were removed openly, under a heading that says so, because they relied on authorized-key enforcement or trusted time that v1.0.1 does not provide. European frameworks first.</p>
     </div>
     <div class="fw">
       <a class="fw-eu" href="https://github.com/blackbox-protocol/blackbox-protocol/blob/main/docs/compliance/EU-AI-Act-Article-12.md"><span>EU</span><b>EU AI Act</b><i>Article 12 record-keeping</i></a>
@@ -467,7 +478,7 @@ node packages/cli/dist/cli.js verify demo/receipt.tampered.cbor --bundle demo/bu
 
 <footer>
   <div class="wrap">
-    <span>Black Box Protocol v1.0 · Apache-2.0</span>
+    <span>Black Box Protocol v1.0.1 · Apache-2.0</span>
     <a href="evidence.html">Claims and evidence</a>
     <a href="https://github.com/blackbox-protocol/blackbox-protocol">github.com/blackbox-protocol/blackbox-protocol</a>
   </div>

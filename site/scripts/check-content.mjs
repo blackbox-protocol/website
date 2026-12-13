@@ -39,6 +39,12 @@ const BANNED_TOKENS = ["in-toto"];
 // Banned numbers, comma-optional, not embedded in a longer digit run.
 const BANNED_NUMBER_RE = /(?<!\d)(1,?143|1,?752|127,?000)(?!\d)/i;
 
+// Retired v1.0.0 identity values (superseded by v1.0.1). The hosted-run id and the candidate
+// commit must not appear anywhere; the file count and the export-manifest prefix may appear only
+// inside the labelled previous-release history line (an element carrying class "prev-release").
+const RETIRED_ANYWHERE = [/(?<!\d)47107029633(?!\d)/, /\b9039b5db\b/];
+const RETIRED_HISTORY_ONLY = [/(?<!\d)1,?118(?!\d)/, /8f2be984/];
+
 // The sole permitted occurrence of "formal verification".
 const ALLOWED_FORMAL = "No formal verification.";
 
@@ -71,6 +77,17 @@ for (const file of walk(PUBLIC_DIR)) {
   }
   const numMatch = raw.match(BANNED_NUMBER_RE);
   if (numMatch) failures.push(`${rel}: banned number "${numMatch[0]}"`);
+
+  // Retired v1.0.0 identity values: run id and candidate commit anywhere; file count and
+  // manifest prefix anywhere except the previous-release history line.
+  for (const re of RETIRED_ANYWHERE) {
+    if (re.test(raw)) failures.push(`${rel}: retired v1.0.0 identity value ${re.source}`);
+  }
+  raw.split(/\r?\n/).forEach((ln, i) => {
+    for (const re of RETIRED_HISTORY_ONLY) {
+      if (re.test(ln) && !ln.includes("prev-release")) failures.push(`${rel}:${i + 1}: v1.0.0 history number outside the previous-release block (${re.source})`);
+    }
+  });
 
   // "formal verification" is banned except the exact allowed denial string.
   const stripped = raw.split(ALLOWED_FORMAL).join("");
